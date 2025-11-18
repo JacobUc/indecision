@@ -4,9 +4,12 @@
       type="text"
       placeholder="Type your message..."
       class="bg-neutral-300 flex-1 border rounded-full px-4 py-2 focus:outline-none"
+      v-model="newMessage"
+      @keypress.enter="handleSendMessage"
     />
     <button
       class="bg-blue-500 text-white rounded-full p-2 ml-2 hover:bg-blue-600 focus:outline-none"
+      @click="handleSendMessage"
     >
       <svg
         width="20px"
@@ -31,3 +34,21 @@
     </button>
   </div>
 </template>
+<script lang="ts" setup>
+import { ref } from 'vue';
+
+const emits = defineEmits<{
+  handleSendMessage: [text: string];
+}>();
+
+const newMessage = ref('');
+
+const handleSendMessage = () => {
+  if (!newMessage.value) return;
+
+  emits('handleSendMessage', newMessage.value);
+  // console.log(newMessage.value);
+
+  newMessage.value = '';
+};
+</script>
